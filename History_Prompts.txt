@@ -1,0 +1,121 @@
+================================================================================
+LỊCH SỬ CHUỖI PROMPT (ITERATIVE PROMPTING) - THIẾT KẾ HỆ THỐNG ĐẶT PHÒNG & POS KARAOKE
+================================================================================
+
+[PROMPT 1: THIẾT LẬP BỐI CẢNH & KHỞI TẠO Ý TƯỞNG]
+Chào bạn, tôi muốn bạn đóng vai trò là một IT Consultant & System Analyst cao cấp. Tôi đang làm một bài tập lớn thiết kế hệ thống phần mềm. Tôi chọn chủ đề thứ 2: "Hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS)".
+Yêu cầu bối cảnh:
+- Hệ thống phải quản lý chuỗi nhiều chi nhánh karaoke.
+- Phải có ít nhất 3 phân hệ (Module) cốt lõi.
+- Phải có sự tham gia của ít nhất 3 đối tượng người dùng (Actors) khác nhau.
+Hãy đề xuất thiết kế tổng quan cho hệ thống này bao gồm các Actors, các phân hệ cốt lõi và luồng hoạt động chính của hệ thống.
+
+---
+
+[PROMPT 2: CHI TIẾT HÓA PHÂN HỆ VÀ ĐẶC TẢ ACTORS]
+Cảm ơn đề xuất tổng quan rất hay. Bây giờ hãy làm sâu sắc hơn thiết kế này. Chúng ta sẽ chốt:
+- 3 đối tượng người dùng (Actors) chính:
+  1. Khách hàng (Customer): Tìm kiếm phòng trống, đặt phòng online trước.
+  2. Tiếp tân / Thu ngân (Receptionist / Cashier): Check-in cho khách, tạo đơn order đồ ăn/nước uống (POS) cho phòng đang hát, làm thủ tục check-out, in hóa đơn và nhận thanh toán.
+  3. Quản lý / Quản trị viên (Admin / Manager): Quản lý danh mục chi nhánh, phòng, loại phòng (VIP/Standard) với giá giờ hát khác nhau, quản lý kho hàng (số lượng tồn kho đồ ăn uống), và xem báo cáo doanh thu chuỗi.
+- 3 phân hệ cốt lõi:
+  1. Module Quản lý Đặt phòng & Trạng thái phòng (Room Booking & Status Management).
+  2. Module POS Order & Dịch vụ (POS Service Order Management).
+  3. Module Hóa đơn & Thanh toán (Billing & Payment Management).
+Hãy viết chi tiết các User Stories tương ứng với mỗi Actor trong các phân hệ trên.
+
+---
+
+[PROMPT 3: THIẾT KẾ CƠ SỞ DỮ LIỆU (ERD)]
+Rất tuyệt. Bây giờ hãy thiết kế cơ sở dữ liệu chi tiết cho hệ thống này. Tôi muốn lưu trữ thông tin thực tế bao gồm các bảng:
+- Branches (Chi nhánh)
+- RoomTypes (Loại phòng: VIP, Standard, Deluxe - mỗi loại có giá tiền/giờ hát khác nhau)
+- Rooms (Phòng thuộc chi nhánh, loại phòng, trạng thái: AVAILABLE, BOOKED, OCCUPIED, CLEANING)
+- Bookings (Lịch đặt phòng: chứa thông tin khách hàng, thời gian đặt, check-in, check-out thực tế, trạng thái đặt phòng)
+- ServiceItems (Mặt hàng dịch vụ: bia, nước ngọt, đĩa trái cây... có giá tiền và số lượng tồn kho)
+- ServiceOrders (Các đơn gọi dịch vụ của phòng trong phiên hát)
+- OrderDetails (Chi tiết các mặt hàng trong đơn gọi dịch vụ)
+- Invoices (Hóa đơn thanh toán khi check-out)
+Hãy mô tả chi tiết các trường thông tin của từng bảng, kiểu dữ liệu, khóa chính, khóa ngoại và mối quan hệ (1-N, N-N, 1-1). Viết sơ đồ thực thể mối quan hệ dưới dạng mã Mermaid ERD.
+
+---
+
+[PROMPT 4: THIẾT KẾ SƠ ĐỒ USE CASE TỔNG QUAN]
+Để đưa vào tài liệu SRS, tôi cần một sơ đồ Use Case thể hiện rõ hành vi của 3 Actor: Customer, Receptionist/Cashier, và Admin/Manager.
+Hãy viết mã Mermaid Use Case biểu diễn các ca sử dụng tương tác của các Actor này với các phân hệ tương ứng. Chú ý chỉ rõ mối quan hệ include/exclude nếu có để sơ đồ thêm phần chuyên nghiệp.
+
+---
+
+[PROMPT 5: THIẾT KẾ RESTFUL API ENDPOINTS]
+Tôi sẽ xây dựng backend cho dự án này dưới dạng RESTful API project bằng Java Spring Boot.
+Hãy thiết kế chi tiết danh sách các API Endpoint cho cả 3 phân hệ. Thiết kế này phải phân loại rõ ràng:
+- API dành cho Khách hàng (ví dụ: xem phòng trống, đặt phòng).
+- API dành cho Tiếp tân/Thu ngân (ví dụ: check-in, gọi đồ ăn uống, check-out, thanh toán).
+- API dành cho Admin (quản lý phòng, cập nhật kho hàng, xem báo cáo doanh thu).
+Mỗi API cần mô tả rõ: HTTP Method, Path, Request Headers (truyền X-User-Role để giả lập phân quyền), Request Body (nếu có) và Response Body (JSON).
+
+---
+
+[PROMPT 6: KIẾN TRÚC SOURCE CODE BACKEND (SPRING BOOT)]
+Bây giờ, chúng ta sẽ bắt tay vào viết mã nguồn backend. Chúng ta dùng Java 21+ và Gradle.
+Hãy thiết kế cấu trúc thư mục của dự án theo chuẩn Spring Boot 3-tier Architecture gồm các package:
+- `project.ss13.model` (các thực thể JPA)
+- `project.ss13.repository` (các interface Spring Data JPA)
+- `project.ss13.dto` (các lớp Request/Response DTO)
+- `project.ss13.service` (các lớp xử lý logic nghiệp vụ)
+- `project.ss13.controller` (các lớp API Controller)
+- `project.ss13.exception` (các lớp Exception tùy chỉnh và Global Exception Handler)
+Hãy bắt đầu sinh các lớp Entity trong package `model` và các repository trong package `repository` kết nối đến cơ sở dữ liệu in-memory H2. Hãy chắc chắn sử dụng Lombok để code ngắn gọn.
+
+---
+
+[PROMPT 7: VIẾT LOGIC CHO BOOKING SERVICE VÀ POS ORDER SERVICE]
+Tiếp theo, hãy triển khai chi tiết các lớp Service:
+1. `BookingService`:
+   - Phương thức `bookRoom`: Kiểm tra chi nhánh và phòng hợp lệ, kiểm tra xem phòng có đang AVAILABLE không. Nếu có thì đổi trạng thái phòng thành BOOKED và lưu booking với trạng thái CONFIRMED.
+   - Phương thức `checkIn`: Chuyển trạng thái booking thành CHECKED_IN và trạng thái phòng tương ứng thành OCCUPIED. Lưu thời gian check-in thực tế.
+   - Phương thức `checkOut`: Chuyển trạng thái booking thành COMPLETED và trạng thái phòng thành CLEANING. Tính toán số giờ hát (lấy thời gian check-out trừ check-in). Nghiệp vụ làm tròn: làm tròn thời gian sử dụng đến 15 phút gần nhất (0.25 giờ), tối thiểu tính 15 phút. Tính toán phí phòng = số giờ hát * giá tiền/giờ của loại phòng. Tính toán tổng phí dịch vụ từ các đơn hàng dịch vụ đã được giao (DELIVERED). Tạo bản ghi Invoice ở trạng thái UNPAID.
+   - Phương thức `payInvoice`: Nhận phương thức thanh toán (CASH, CARD, TRANSFER), chuyển trạng thái Invoice thành PAID, đồng thời giải phóng trạng thái phòng từ CLEANING về AVAILABLE để có thể đón lượt khách tiếp theo.
+2. `OrderService`:
+   - Phương thức `placeOrder`: Cho phép gọi dịch vụ cho phòng đang OCCUPIED. Kiểm tra kho hàng (ServiceItem stock), nếu đủ số lượng thì trừ tồn kho trực tiếp và lưu OrderDetails với giá tại thời điểm order. Nếu không đủ thì báo lỗi BadRequest. Trạng thái order mặc định là PENDING.
+   - Phương thức `deliverOrder`: Chuyển trạng thái đơn hàng dịch vụ từ PENDING thành DELIVERED.
+   - Phương thức `cancelOrder`: Hủy đơn hàng dịch vụ ở trạng thái PENDING, hoàn trả số lượng tồn kho của các mặt hàng về lại kho hàng.
+Hãy viết mã nguồn Java hoàn chỉnh cho các Service này.
+
+---
+
+[PROMPT 8: VIẾT REST CONTROLLERS VÀ GLOBAL EXCEPTION HANDLER]
+Rất chi tiết. Hãy viết tiếp các class trong package `controller`:
+- `BookingController`: Cung cấp các REST endpoint `/api/bookings` cho đặt phòng, check-in, check-out, thanh toán hóa đơn.
+- `OrderController`: Cung cấp các REST endpoint `/api/orders` để đặt đồ, giao đồ, hủy đơn đồ.
+- `ManagementController`: Cung cấp các REST endpoint quản trị để tạo chi nhánh, thêm phòng, tạo loại phòng, thêm món ăn đồ uống, nhập thêm kho hàng, và endpoint xem báo cáo thống kê chuỗi.
+Đặc biệt, hãy mô phỏng phân quyền bằng cách đọc header `X-User-Role`. Nếu role không hợp lệ với endpoint, trả về lỗi Bad Request kèm theo mô tả rõ ràng.
+Hãy viết thêm lớp `GlobalExceptionHandler` để bắt các lỗi `ResourceNotFoundException`, `BadRequestException`, và lỗi Validation để trả về JSON có cấu trúc đẹp mắt.
+
+---
+
+[PROMPT 9: VIẾT INTEGRATION TESTS BẰNG JUNIT 5 & MOCKMVC]
+Tôi cần đảm bảo mã nguồn chạy ổn định và không có lỗi logic. Hãy viết một file tích hợp đầu cuối `Ss13ApplicationTests.java` trong thư mục test.
+Kịch bản test cần thực hiện tuần tự:
+1. Setup dữ liệu ban đầu (Chi nhánh, loại phòng VIP, phòng hát, vật tư dịch vụ Bia Tiger có tồn kho ban đầu).
+2. Gọi API đặt phòng và xác nhận phòng chuyển sang BOOKED.
+3. Gọi API check-in và xác nhận phòng chuyển sang OCCUPIED.
+4. Gọi API order 10 chai Bia Tiger, xác nhận tồn kho giảm đi 10 và đơn ở trạng thái PENDING.
+5. Gọi API giao đồ (deliver) đơn hàng.
+6. Gọi API check-out, kiểm tra tính toán hóa đơn đúng chuẩn tiền phòng và tiền dịch vụ (10 chai bia), trạng thái phòng chuyển sang CLEANING.
+7. Gọi API thanh toán, xác nhận hóa đơn chuyển sang PAID và trạng thái phòng quay lại AVAILABLE.
+8. Gọi API báo cáo quản trị và kiểm tra tổng doanh thu phản ánh đúng hóa đơn đã thanh toán.
+9. Kiểm tra trường hợp lỗi phân quyền (ví dụ CUSTOMER cố tình gọi API check-in).
+Để tránh các vấn đề xung đột thư viện kiểm thử Jackson hoặc AutoConfigureMockMvc trong môi trường chạy thử, hãy thiết lập standalone MockMvc tự build trong `@BeforeEach` và sử dụng Regex để tách trường ID từ JSON trả về một cách thủ công.
+
+---
+
+[PROMPT 10: XÂY DỰNG SCRIPT SINH FILE SRS HOÀN CHỈNH DƯỚI DẠNG WORD (.DOCX)]
+Tôi cần một tài liệu Đặc tả Hệ thống (SRS) hoàn chỉnh bằng tiếng Việt để nộp cho Giảng viên. Tài liệu phải bao gồm tất cả các sơ đồ Mermaid biểu diễn Use Case và ERD nhưng chúng phải được hiển thị dưới dạng hình ảnh chuyên nghiệp.
+Hãy hướng dẫn tôi cách viết một script Node.js sử dụng thư viện `docx` để sinh tự động file `System_Design_SRS.docx`. Script này phải:
+1. Gửi mã Mermaid lên API `https://mermaid.ink/img/...` (hoặc render base64) để tải ảnh sơ đồ Use Case và ERD về máy.
+2. Tạo file Word có đầy đủ trang bìa, mục lục tự động giả lập, tiêu đề Header/Footer, số trang.
+3. Sử dụng các style văn bản chuẩn chỉ, các bảng mô tả API Endpoints có định dạng đẹp (cột xám, viền nhạt), bảng mô tả DB chi tiết.
+4. Chèn trực tiếp các ảnh sơ đồ đã tải vào đúng các mục Thiết kế Use Case và Thiết kế CSDL.
+5. Không để lại bất kỳ đoạn text rác nào từ AI. Tất cả nội dung trong tài liệu phải được viết bằng tiếng Việt chuẩn hệ thống.
+Hãy cung cấp mã nguồn script Node.js hoàn chỉnh để tôi có thể chạy trực tiếp.
